@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --vibranium-blue: #00d2ff;
+  --vibranium-glow: rgba(0, 210, 255, 0.4);
+  --shield-red: #ff0055;
+  --shield-red-glow: rgba(255, 0, 85, 0.5);
+  --deep-space: #030712;
+  --metal-dark: rgba(10, 15, 30, 0.75);
+  --glass-border: rgba(0, 210, 255, 0.25);
+  --font-hud: 'Orbitron', 'Rajdhani', sans-serif;
+  --font-data: 'Rajdhani', sans-serif;
+  --bg-panel: rgba(4, 9, 20, 0.85);
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --surface-dark: rgba(3, 7, 18, 0.95);
+  --card-bg: rgba(4, 9, 20, 0.75);
+}
+
+body.light-mode {
+  --vibranium-blue: #0066cc;
+  --vibranium-glow: rgba(0, 102, 204, 0.25);
+  --shield-red: #cc0044;
+  --shield-red-glow: rgba(204, 0, 68, 0.3);
+  --deep-space: #f0f4f8;
+  --metal-dark: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 102, 204, 0.3);
+  --bg-panel: rgba(255, 255, 255, 0.88);
+  --text-primary: #1a1a2e;
+  --text-secondary: #555555;
+  --surface-dark: rgba(255, 255, 255, 0.95);
+  --card-bg: rgba(255, 255, 255, 0.80);
+}
+
+/* Custom Reset and Scrollbars */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--deep-space);
+  color: var(--text-primary);
+  font-family: var(--font-data);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* Custom Scrollbars to match Sci-Fi Theme */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vibranium-blue);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--shield-red);
+}
+
+/* Rotating Animations */
+@keyframes rotClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rotCounterClockwise {
+  from { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: rotClockwise 60s linear infinite;
+}
+
+.spin-very-slow {
+  animation: rotClockwise 120s linear infinite;
+}
+
+.spin-medium-counter {
+  animation: rotCounterClockwise 25s linear infinite;
+}
+
+.spin-fast {
+  animation: rotClockwise 4s linear infinite;
+}
+
+/* Pulsing and Radar animations */
+@keyframes keyRadioWave {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+    border-color: var(--shield-red);
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+    border-color: var(--vibranium-blue);
+  }
+}
+
+.pulse-ring-1 {
+  animation: keyRadioWave 1.2s ease-out infinite;
+}
+.pulse-ring-2 {
+  animation: keyRadioWave 1.2s ease-out infinite;
+  animation-delay: 0.4s;
+}
+.pulse-ring-3 {
+  animation: keyRadioWave 1.2s ease-out infinite;
+  animation-delay: 0.8s;
+}
+
+@keyframes keyLoaderPulse {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+    border-color: var(--vibranium-blue);
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+    border-color: var(--shield-red);
+  }
+}
+
+.loader-ring-1 {
+  animation: keyLoaderPulse 1.5s ease-out infinite;
+  animation-delay: 0s;
+}
+.loader-ring-2 {
+  animation: keyLoaderPulse 1.5s ease-out infinite;
+  animation-delay: 0.3s;
+}
+.loader-ring-3 {
+  animation: keyLoaderPulse 1.5s ease-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes keyListenRadar {
+  from {
+    box-shadow: 0 0 5px var(--shield-red-glow);
+  }
+  to {
+    box-shadow: 0 0 20px var(--shield-red-glow);
+  }
+}
+
+.listen-radar {
+  animation: keyListenRadar 1.2s infinite alternate;
+}
+
+@keyframes keyBurstKinetic {
+  0% {
+    transform: scale(0.96);
+    opacity: 1;
+    border-color: var(--shield-red);
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+    border-color: var(--vibranium-blue);
+  }
+}
+
+.burst-kinetic {
+  animation: keyBurstKinetic 0.7s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+}

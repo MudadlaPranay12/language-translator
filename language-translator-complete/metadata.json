@@ -1,0 +1,6 @@
+{
+  "name": "Language Translator",
+  "description": "A high-fidelity hud-style multi-language translator with instant translation, history memory vault, dictation mode, and robust audio voice synthesis feedback.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

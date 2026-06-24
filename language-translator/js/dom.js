@@ -1,0 +1,52 @@
+/* ====================================================================
+   DOM CACHE
+   Single place where all DOM element references are looked up once,
+   so other modules never call document.getElementById repeatedly.
+   ==================================================================== */
+
+const DOM = {
+    sourceInput: document.getElementById('sourceInput'),
+    outputTextField: document.getElementById('outputTextField'),
+    outputWrapper: document.getElementById('outputWrapper'),
+    decoderOutputNode: document.getElementById('decoderOutputNode'),
+    neuralProcessingCapsule: document.getElementById('neuralProcessingCapsule'),
+    shieldReactor: document.getElementById('shieldReactor'),
+    voiceInputBtn: document.getElementById('voiceInputBtn'),
+    audioSynthesisBtn: document.getElementById('audioSynthesisBtn'),
+    clipboardCacheBtn: document.getElementById('clipboardCacheBtn'),
+    vectorSwapTrigger: document.getElementById('vectorSwapTrigger'),
+    srcLabel: document.getElementById('srcLabel'),
+    tgtLabel: document.getElementById('tgtLabel'),
+    toneSelect: document.getElementById('toneSelect'),
+    inputToneSelect: document.getElementById('inputToneSelect'),
+    imageUploadBtn: document.getElementById('imageUploadBtn'),
+    imageFileInput: document.getElementById('imageFileInput'),
+    waveformContainer: document.getElementById('waveformContainer'),
+    waveformBars: [],
+    comparisonPanel: document.getElementById('comparisonPanel'),
+    compOrig: document.getElementById('compOrig'),
+    compTrans: document.getElementById('compTrans'),
+    aiSuggestions: document.getElementById('aiSuggestions'),
+    voiceRateSlider: document.getElementById('voiceRate'),
+    voiceRateLabel: document.getElementById('voiceRateLabel'),
+    wordCountEl: document.getElementById('wordCount'),
+    charCountEl: document.getElementById('charCount'),
+    readTimeEl: document.getElementById('readTime'),
+    translationStatus: document.getElementById('translationStatus'),
+    historyDropdown: document.getElementById('historyDropdown'),
+    historyList: document.getElementById('historyList'),
+    historyBtn: document.getElementById('historyBtn'),
+    historySearch: document.getElementById('historySearch'),
+    cancelBtn: document.getElementById('cancelTranslateBtn'),
+    translateBtn: document.getElementById('manualExecuteBtn'),
+    toastContainer: document.getElementById('toastContainer'),
+    jarvisLoader: document.getElementById('jarvisLoader'),
+    skeletonLoader: document.getElementById('skeletonLoader'),
+    modeToggleBtn: document.getElementById('modeToggleBtn'),
+    autoSwitchContainer: document.getElementById('autoSwitchContainer'),
+    particleCanvas: document.getElementById('particleCanvas'),
+    charCounter: document.getElementById('charCounter'),
+    clearInputBtn: document.getElementById('clearInputBtn'),
+    autoTranslateToggle: document.getElementById('autoTranslateToggle')
+};
+DOM.waveformBars = Array.from(document.querySelectorAll('.frequency-bar'));
